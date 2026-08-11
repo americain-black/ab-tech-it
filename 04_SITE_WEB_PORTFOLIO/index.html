@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AB - TECH - IT | Réparation PC, Formations, Graphisme & Boutique E-Commerce</title>
+    <meta name="description" content="Votre partenaire informatique complet : Dépannage PC à domicile et en atelier, formations bureautiques pratiques, créations visuelles et boutique de matériel informatique.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation Professionnel en 4 Blocs -->
+    <header class="site-header">
+        <!-- BLOC 1: TOPBAR CONTACT (Bandeau Supérieur Dynamique) -->
+        <div class="topbar">
+            <div class="topbar-container">
+                <div class="topbar-contacts">
+                    <span id="displayTopPhone"><i class="fa-brands fa-whatsapp"></i> +226 70 00 00 00 / 76 00 00 00</span>
+                    <span id="displayTopEmail"><i class="fa-solid fa-envelope"></i> contact@ab-tech-it.bf</span>
+                    <span id="displayTopHours"><i class="fa-solid fa-clock"></i> Lun - Sam : 08h - 19h</span>
+                </div>
+                <div class="topbar-actions">
+                    <a href="admin.html" target="_blank" class="topbar-btn">
+                        <i class="fa-solid fa-user-gear"></i> Espace Admin
+                    </a>
+                    <button class="topbar-btn" id="themeToggle" title="Changer le thème">
+                        <i class="fa-solid fa-moon"></i> Thème
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOCS 2 & 3: MIDBAR (Grand Logo spacieux + Recherche & Panier) -->
+        <div class="midbar">
+            <div class="midbar-container">
+                <!-- BLOC 2: GRAND LOGO SPACIEUX -->
+                <a href="#hero" class="brand-logo">
+                    <img src="logo.png" alt="Logo AB - TECH - IT" class="logo-img">
+                    <span class="logo-text">AB - TECH<span class="highlight"> - IT</span></span>
+                </a>
+
+                <!-- BLOC 3: RECHERCHE & PANIER -->
+                <div class="header-search-cart">
+                    <div class="header-search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="headerSearchInput" placeholder="Rechercher un produit, un cours ou un service..." onkeyup="syncSearchWithShop(this)">
+                    </div>
+
+                    <button class="cart-btn" id="cartToggle" title="Voir le panier">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOC 4: MENU DE NAVIGATION PRINCIPAL -->
+        <nav class="main-navbar">
+            <div class="nav-container">
+                <a href="#hero" class="nav-link"><i class="fa-solid fa-house"></i> Accueil</a>
+                <a href="#about" class="nav-link"><i class="fa-solid fa-user-tie"></i> Qui suis-je ?</a>
+                <a href="#services" class="nav-link"><i class="fa-solid fa-screwdriver-wrench"></i> Dépannage PC</a>
+                <a href="#formations" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Formations</a>
+                <a href="#boutique" class="nav-link nav-badge-container">
+                    <i class="fa-solid fa-store"></i> Boutique E-Commerce <span class="badge-new">PROMO</span>
+                </a>
+                <a href="#devis" class="nav-link"><i class="fa-solid fa-calculator"></i> Estimateur Devis</a>
+                <a href="#portfolio" class="nav-link"><i class="fa-solid fa-palette"></i> Visuels</a>
+                <a href="#contact" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-shield-halved"></i> Expertise Informatique, Dépannage & Boutique
+                </div>
+                <h1 class="hero-title">
+                    Réparation PC, <span class="text-gradient">Formations</span> & Matériel IT.
+                </h1>
+                <p class="hero-description">
+                    Bienvenue chez <strong>AB - TECH - IT</strong>. Boostez votre ordinateur, apprenez la bureautique et équipez-vous avec les meilleurs accessoires.
+                </p>
+                <div class="hero-btns">
+                    <a href="#boutique" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-bag-shopping"></i> Explorer la Boutique
+                    </a>
+                    <a href="#about" class="btn btn-secondary btn-lg">
+                        <i class="fa-solid fa-user-tie"></i> Qui Suis-Je ?
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">PC Réparés</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">250+</span>
+                        <span class="stat-label">Apprenants Formés</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">99%</span>
+                        <span class="stat-label">Satisfaction Client</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-card-preview">
+                <div class="glass-card hero-main-card">
+                    <div class="card-status pulse"><i class="fa-solid fa-circle"></i> Service Technique Ouvert</div>
+                    <div class="preview-icon">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3>Diagnostic PC & Boost SSD</h3>
+                    <p>Votre ordinateur retrouve sa rapidité initiale en 24 heures.</p>
+                    <div class="preview-tags">
+                        <span><i class="fa-solid fa-check"></i> Windows 10/11</span>
+                        <span><i class="fa-solid fa-check"></i> Anti-Virus</span>
+                        <span><i class="fa-solid fa-check"></i> Pack Office</span>
+                    </div>
+                    <a href="#devis" class="btn btn-primary btn-block"><i class="fa-solid fa-calculator"></i> Estimateur Devis Instantané</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION DÉDIÉE : QUI SUIS-JE ? (ZONGO WAHABOU / AMERICAIN BLACK) -->
+    <section id="about" class="section-padding bg-surface">
+        <div class="container">
+            <div class="grid grid-2 align-items-center">
+                <div class="about-img-box glass-card text-center">
+                    <div class="about-logo-wrapper">
+                        <img src="logo.png" alt="Logo AB - TECH - IT" class="about-brand-img">
+                    </div>
+                    <h3 style="margin-top: 15px;">ZONGO WAHABOU</h3>
+                    <p class="text-gradient" style="font-weight: 700; font-size: 1.1rem;">(AMERICAIN BLACK)</p>
+                    <span class="about-tag">Fondateur & Expert Informatique AB - TECH - IT</span>
+                </div>
+
+                <div class="about-text-content">
+                    <span class="sub-title"><i class="fa-solid fa-user-tie"></i> À PROPOS DE MOI</span>
+                    <h2 id="bioDisplayTitle">Qui suis-je ?</h2>
+                    <p class="about-bio-text" id="bioDisplayText">
+                        Passionné de technologie et d'informatique, je suis <strong>Zongo Wahabou</strong>, plus connu sous le nom de <strong>Américain Black</strong>. J'ai fondé <strong>AB - TECH - IT</strong> pour mettre mon expertise au service des particuliers, étudiants et professionnels.
+                        <br><br>
+                        Mon engagement repose sur 3 piliers essentiels :
+                        <strong>La Rigueur du Dépannage</strong> (diagnostic précis et réparation fiable), 
+                        <strong>La Pédagogie des Formations</strong> (expliquer l'informatique avec simplicité et clarté) et 
+                        <strong>La Qualité du Matériel</strong> (fournir des accessoires et pièces certifiés).
+                    </p>
+
+                    <div class="grid grid-3 about-highlights" style="margin-top: 25px;">
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-screwdriver-wrench icon-highlight"></i>
+                            <h4>Rigueur Technique</h4>
+                            <p>Diagnostic rapide & précis</p>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-chalkboard-user icon-highlight"></i>
+                            <h4>Pédagogie Claires</h4>
+                            <p>Apprenez à votre rythme</p>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-shield-halved icon-highlight"></i>
+                            <h4>Transparence</h4>
+                            <p>Tarifs clairs & garantis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pôle 1: Services IT & Réparation -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="sub-title"><i class="fa-solid fa-screwdriver-wrench"></i> EXPERTISE TECHNIQUE</span>
+                <h2>Réparation & Maintenance PC / Logiciels</h2>
+                <p>Des pannes matérielles aux dysfonctionnements système, nous redonnons vie à votre équipement informatique.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="service-card glass-card">
+                    <div class="service-icon"><i class="fa-brands fa-windows"></i></div>
+                    <h3>Installation Système & Pilotes</h3>
+                    <p>Réinstallation propre de Windows 10 ou 11 avec mises à jour de sécurité et pilotes d'origine.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check-double"></i> Sauvegarde des fichiers personnels</li>
+                        <li><i class="fa-solid fa-check-double"></i> Drivers graphiques & audio mis à jour</li>
+                    </ul>
+                    <div class="service-footer">
+                        <span class="service-price">Dès 10 000 FCFA</span>
+                        <button onclick="selectServiceForQuote('Installation Windows 10/11')" class="btn btn-outline btn-sm">Réserver</button>
+                    </div>
+                </div>
+
+                <div class="service-card glass-card featured">
+                    <div class="badge-featured">Populaire</div>
+                    <div class="service-icon"><i class="fa-solid fa-rocket"></i></div>
+                    <h3>Boost Rapidité SSD & RAM</h3>
+                    <p>Remplacez votre ancien disque dur lent par un SSD ultra-rapide et ajoutez de la mémoire RAM.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check-double"></i> Clonage exact de vos données</li>
+                        <li><i class="fa-solid fa-check-double"></i> Démarrage PC en 10 secondes</li>
+                    </ul>
+                    <div class="service-footer">
+                        <span class="service-price">Dès 15 000 FCFA</span>
+                        <button onclick="selectServiceForQuote('Upgrade SSD & RAM')" class="btn btn-primary btn-sm">Réserver</button>
+                    </div>
+                </div>
+
+                <div class="service-card glass-card">
+                    <div class="service-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                    <h3>Suppression Virus & Nettoyage</h3>
+                    <p>Élimination complète des malwares, publicités intrusives et optimisation de la mémoire.</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check-double"></i> Installation Antivirus Pro</li>
+                        <li><i class="fa-solid fa-check-double"></i> Nettoyage poussière & ventilation</li>
+                    </ul>
+                    <div class="service-footer">
+                        <span class="service-price">Dès 7 000 FCFA</span>
+                        <button onclick="selectServiceForQuote('Nettoyage Anti-Virus')" class="btn btn-outline btn-sm">Réserver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pôle 2: Formations & Initiation (Rendu Dynamique) -->
+    <section id="formations" class="section-padding bg-surface">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="sub-title"><i class="fa-solid fa-graduation-cap"></i> MONTEZ EN COMPÉTENCES</span>
+                <h2>Formations Bureautiques & Initiation Numérique</h2>
+                <p>Apprenez à maîtriser les outils informatiques indispensables pour vos études ou votre travail.</p>
+            </div>
+
+            <div class="grid grid-3" id="coursesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Pôle 3: Boutique E-Commerce (Rendu Dynamique) -->
+    <section id="boutique" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="sub-title"><i class="fa-solid fa-cart-shopping"></i> ACHETEZ EN LIGNE</span>
+                <h2>Boutique Matériel & Accessoires IT</h2>
+                <p>Trouvez tout le matériel informatique dont vous avez besoin avec livraison ou retrait en atelier.</p>
+            </div>
+
+            <div class="shop-controls glass-card">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Rechercher un produit (ex: SSD, Souris, Clé USB, Excel...)" onkeyup="filterProducts()">
+                </div>
+                <div class="category-filters" id="categoryFilters">
+                    <button class="cat-btn active" data-cat="all" onclick="filterCategory('all')">Tous les articles</button>
+                    <button class="cat-btn" data-cat="stockage" onclick="filterCategory('stockage')">Disques & Stockage</button>
+                    <button class="cat-btn" data-cat="peripheriques" onclick="filterCategory('peripheriques')">Périphériques</button>
+                    <button class="cat-btn" data-cat="logiciels" onclick="filterCategory('logiciels')">Logiciels & Guides</button>
+                </div>
+            </div>
+
+            <div class="grid grid-4 shop-grid" id="productGrid"></div>
+        </div>
+    </section>
+
+    <!-- Module Estimateur de Devis -->
+    <section id="devis" class="section-padding bg-surface">
+        <div class="container">
+            <div class="glass-card devis-wrapper">
+                <div class="devis-info">
+                    <span class="sub-title"><i class="fa-solid fa-calculator"></i> CALCULEZ EN DIRECT</span>
+                    <h2>Estimateur Instantané de Devis</h2>
+                    <p>Sélectionnez les services ou prestations dont vous avez besoin pour obtenir un tarif estimatif direct.</p>
+                    <div class="devis-guarantee">
+                        <div><i class="fa-solid fa-circle-check"></i> Diagnostic gratuit si réparation réalisée</div>
+                        <div><i class="fa-solid fa-circle-check"></i> Pièces garanties 6 mois</div>
+                        <div><i class="fa-solid fa-circle-check"></i> Intervention sous 24h à 48h</div>
+                    </div>
+                </div>
+
+                <div class="devis-form-box">
+                    <h3>Sélectionnez vos besoins :</h3>
+                    <div class="options-group">
+                        <label class="option-check">
+                            <input type="checkbox" value="10000" data-name="Installation Windows 10/11" onchange="calculateQuoteTotal()">
+                            <span class="checkmark"></span>
+                            <span class="opt-label">Installation / Formatage Windows 10/11</span>
+                            <span class="opt-price">10 000 FCFA</span>
+                        </label>
+                        <label class="option-check">
+                            <input type="checkbox" value="5000" data-name="Pack Office + Antivirus" onchange="calculateQuoteTotal()">
+                            <span class="checkmark"></span>
+                            <span class="opt-label">Installation Pack Office + Antivirus</span>
+                            <span class="opt-price">5 000 FCFA</span>
+                        </label>
+                        <label class="option-check">
+                            <input type="checkbox" value="15000" data-name="Upgrade SSD 512 Go" onchange="calculateQuoteTotal()">
+                            <span class="checkmark"></span>
+                            <span class="opt-label">Disque SSD 512 Go + Clonage Système</span>
+                            <span class="opt-price">15 000 FCFA</span>
+                        </label>
+                        <label class="option-check">
+                            <input type="checkbox" value="7000" data-name="Dépoussiérage & Pâte Thermique" onchange="calculateQuoteTotal()">
+                            <span class="checkmark"></span>
+                            <span class="opt-label">Nettoyage poussière & Pâte thermique PC</span>
+                            <span class="opt-price">7 000 FCFA</span>
+                        </label>
+                    </div>
+
+                    <div class="devis-total-box">
+                        <span class="total-label">Montant Total Estimé :</span>
+                        <span class="total-amount" id="quoteTotalDisplay">0 FCFA</span>
+                    </div>
+
+                    <button class="btn btn-primary btn-block" onclick="sendQuoteToWhatsApp()">
+                        <i class="fa-brands fa-whatsapp"></i> Envoyer ma demande sur WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pôle 4: Portfolio Visuels & Affiches -->
+    <section id="portfolio" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="sub-title"><i class="fa-solid fa-palette"></i> CRÉATIONS GRAPHIQUES</span>
+                <h2>Exemples d'Affiches & Visuels Publicitaires</h2>
+                <p>Nous concevons également vos supports imprimables et visuels pour dynamiser vos activités.</p>
+            </div>
+
+            <div class="grid grid-3 portfolio-grid" id="portfolioGrid"></div>
+        </div>
+    </section>
+
+    <!-- Section Contact & Localisation -->
+    <section id="contact" class="section-padding bg-surface">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="contact-info">
+                    <span class="sub-title"><i class="fa-solid fa-location-dot"></i> CONTACT & HORAIRES</span>
+                    <h2>Restons en Contact</h2>
+                    <p>Besoin d'une réparation urgente, d'un produit en boutique ou d'une formation ? Contactez-nous directement.</p>
+
+                    <div class="contact-methods">
+                        <div class="method-item">
+                            <i class="fa-brands fa-whatsapp icon-box"></i>
+                            <div>
+                                <h4>WhatsApp / Téléphone</h4>
+                                <p id="displayContactPhone">+226 70 00 00 00 / +226 76 00 00 00</p>
+                            </div>
+                        </div>
+                        <div class="method-item">
+                            <i class="fa-solid fa-envelope icon-box"></i>
+                            <div>
+                                <h4>E-mail Professionnel</h4>
+                                <p id="displayContactEmail">contact@ab-tech-it.bf</p>
+                            </div>
+                        </div>
+                        <div class="method-item">
+                            <i class="fa-solid fa-clock icon-box"></i>
+                            <div>
+                                <h4>Horaires d'Ouverture</h4>
+                                <p id="displayContactHours">Lundi - Samedi : 08h00 - 19h00 (Dimanche sur RDV)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card contact-form-card">
+                    <h3>Envoyez-nous un Message</h3>
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label for="cName">Nom & Prénom *</label>
+                            <input type="text" id="cName" required placeholder="Votre nom complet">
+                        </div>
+                        <div class="form-group">
+                            <label for="cPhone">Numéro Téléphone / WhatsApp *</label>
+                            <input type="tel" id="cPhone" required placeholder="Ex: 70000000">
+                        </div>
+                        <div class="form-group">
+                            <label for="cService">Objet de la demande *</label>
+                            <select id="cService" required>
+                                <option value="Réparation PC">Dépannage / Réparation PC</option>
+                                <option value="Formation">Inscription à une Formation</option>
+                                <option value="Achat Boutique">Achat de Matériel en Boutique</option>
+                                <option value="Visuels & Affiches">Création Graphique / Affiche</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cMessage">Message / Détails *</label>
+                            <textarea id="cMessage" rows="4" required placeholder="Décrivez votre besoin..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fa-solid fa-paper-plane"></i> Envoyer la demande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#hero" class="brand-logo">
+                    <img src="logo.png" alt="Logo AB - TECH - IT" class="logo-img">
+                    <span class="logo-text">AB - TECH<span class="highlight"> - IT</span></span>
+                </a>
+                <p>Votre partenaire de confiance pour la réparation PC, la formation bureautique et le matériel informatique.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <a href="#services">Dépannage Windows</a>
+                <a href="#services">Upgrade SSD & RAM</a>
+                <a href="#services">Suppression Virus</a>
+            </div>
+            <div class="footer-links">
+                <h4>Formations</h4>
+                <a href="#formations">Pack Word & Excel</a>
+                <a href="#formations">Initiation Informatique</a>
+                <a href="#formations">Sécurité Numérique</a>
+            </div>
+            <div class="footer-links">
+                <h4>Boutique</h4>
+                <a href="#boutique">Disques SSD & Clés USB</a>
+                <a href="#boutique">Souris & Claviers</a>
+                <a href="#boutique">Logiciels & E-books</a>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 AB - TECH - IT (Zongo Wahabou). Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- CART SIDEBAR DRAWER -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-basket-shopping"></i> Votre Panier (<span id="cartDrawerCount">0</span>)</h3>
+            <button class="close-cart" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cartItemsContainer"></div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total :</span>
+                <span class="cart-total-price" id="cartTotalPrice">0 FCFA</span>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="checkoutCart()">
+                <i class="fa-brands fa-whatsapp"></i> Commander via WhatsApp
+            </button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- COURSE DETAILS MODAL -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content glass-card">
+            <button class="modal-close" onclick="closeCourseModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modalCourseContent"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

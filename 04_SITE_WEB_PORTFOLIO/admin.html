@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace d'Administration CMS | AB - TECH - IT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+
+    <!-- Topbar Admin -->
+    <header class="admin-nav-header">
+        <div class="container admin-nav-container">
+            <a href="index.html" class="brand-logo">
+                <img src="logo.png" alt="Logo AB - TECH - IT" class="logo-img">
+                <span class="logo-text">AB - TECH<span class="highlight"> - IT</span> <small style="font-size: 0.9rem; color: var(--primary); margin-left: 8px;">[ADMIN]</small></span>
+            </a>
+
+            <div class="admin-nav-actions">
+                <a href="index.html" class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Retour au Site Public
+                </a>
+                <button class="topbar-btn" id="themeToggle" title="Changer le thème">
+                    <i class="fa-solid fa-moon"></i> Thème
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Admin Container -->
+    <main class="section-padding" style="padding-top: 140px;">
+        <div class="container">
+            <div class="admin-header glass-card">
+                <div class="admin-header-title">
+                    <h2><i class="fa-solid fa-sliders"></i> Panneau de Gestion CMS - AB - TECH - IT</h2>
+                    <p>Bienvenue Zongo Wahabou ! Gérez vos articles en boutique, vos formations, vos visuels et vos coordonnées de contact.</p>
+                </div>
+                <a href="index.html" class="btn btn-primary btn-sm">
+                    <i class="fa-solid fa-globe"></i> Voir le Site
+                </a>
+            </div>
+
+            <!-- Onglets d'Administration -->
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" onclick="switchAdminTab('productsTab')">
+                    <i class="fa-solid fa-box"></i> Boutique E-Commerce (<span id="adminProductsCount">0</span>)
+                </button>
+                <button class="admin-tab-btn" onclick="switchAdminTab('coursesTab')">
+                    <i class="fa-solid fa-graduation-cap"></i> Formations (<span id="adminCoursesCount">0</span>)
+                </button>
+                <button class="admin-tab-btn" onclick="switchAdminTab('portfolioTab')">
+                    <i class="fa-solid fa-image"></i> Visuels & Affiches (<span id="adminPortfolioCount">0</span>)
+                </button>
+                <button class="admin-tab-btn" onclick="switchAdminTab('settingsTab')">
+                    <i class="fa-solid fa-gear"></i> Paramètres Contacts & Bio "Qui suis-je ?"
+                </button>
+            </div>
+
+            <!-- CONTENU ONGLET 1: GESTION BOUTIQUE -->
+            <div id="productsTab" class="admin-tab-content active">
+                <div class="grid grid-2">
+                    <div class="glass-card">
+                        <h3 id="productFormTitle"><i class="fa-solid fa-plus-circle"></i> Ajouter un Produit en Boutique</h3>
+                        <form id="productForm" onsubmit="saveProduct(event)">
+                            <input type="hidden" id="pId">
+                            
+                            <div class="form-group">
+                                <label for="pTitle">Nom de l'article *</label>
+                                <input type="text" id="pTitle" required placeholder="Ex: Disque SSD NVMe 512 Go">
+                            </div>
+
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label for="pCategory">Catégorie du Produit *</label>
+                                    <input type="text" id="pCategory" required list="categoryList" placeholder="Ex: Disques & Stockage, Accessoires...">
+                                    <datalist id="categoryList">
+                                        <option value="Disques & Stockage">
+                                        <option value="Périphériques PC">
+                                        <option value="Accessoires & Câbles">
+                                        <option value="Logiciels & Guides">
+                                    </datalist>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pStock">Nombre / Quantité en Stock *</label>
+                                    <input type="number" id="pStock" required min="0" placeholder="Ex: 50">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label for="pPrice">Prix Unitaire (FCFA) *</label>
+                                    <input type="number" id="pPrice" required min="0" placeholder="Ex: 25000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="pWholesalePrice">Prix en Gros (FCFA) *</label>
+                                    <input type="number" id="pWholesalePrice" required min="0" placeholder="Ex: 20000">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pTag">Badge / Étiquette (Optionnel)</label>
+                                <input type="text" id="pTag" placeholder="Ex: Promo, Best Seller, En Stock">
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-image"></i> Image du Produit *</label>
+                                <input type="file" id="pImageFile" accept="image/*" onchange="handleImageUpload(event, 'pPreview', 'pImageData')">
+                                <small style="display:block; margin-top:5px; color:var(--text-muted);">Ou URL directe de l'image :</small>
+                                <input type="text" id="pImageUrl" placeholder="https://..." oninput="handleUrlImageInput(event, 'pPreview', 'pImageData')">
+                                <input type="hidden" id="pImageData">
+                                <div class="image-preview-container" id="pPreview">
+                                    <span class="no-preview">Aucune image</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pDescription">Description détaillée *</label>
+                                <textarea id="pDescription" rows="3" required placeholder="Caractéristiques, compatibilité..."></textarea>
+                            </div>
+
+                            <div class="form-actions-row">
+                                <button type="submit" class="btn btn-primary btn-block" id="productSubmitBtn">Enregistrer le Produit</button>
+                                <button type="button" class="btn btn-secondary" onclick="resetProductForm()" style="display:none;" id="productCancelBtn">Annuler</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3><i class="fa-solid fa-list"></i> Liste des Produits en Boutique</h3>
+                        <div class="admin-items-list" id="adminProductsList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENU ONGLET 2: GESTION FORMATIONS -->
+            <div id="coursesTab" class="admin-tab-content">
+                <div class="grid grid-2">
+                    <div class="glass-card">
+                        <h3 id="courseFormTitle"><i class="fa-solid fa-plus-circle"></i> Ajouter une Formation</h3>
+                        <form id="courseForm" onsubmit="saveCourse(event)">
+                            <input type="hidden" id="cId">
+                            <div class="form-group">
+                                <label for="cTitle">Titre de la Formation *</label>
+                                <input type="text" id="cTitle" required placeholder="Ex: Pack Word & Excel Pratique">
+                            </div>
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label for="cDuration">Durée *</label>
+                                    <input type="text" id="cDuration" required placeholder="Ex: 15 Heures">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cPrice">Tarif (FCFA) *</label>
+                                    <input type="text" id="cPrice" required placeholder="Ex: 35 000 FCFA">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cLevel">Niveau requis *</label>
+                                <input type="text" id="cLevel" required placeholder="Ex: Débutant à Intermédiaire">
+                            </div>
+                            <div class="form-group">
+                                <label for="cIcon">Icône FontAwesome</label>
+                                <input type="text" id="cIcon" placeholder="fa-solid fa-graduation-cap" value="fa-solid fa-graduation-cap">
+                            </div>
+                            <div class="form-group">
+                                <label for="cModules">Programme des Modules (1 par ligne) *</label>
+                                <textarea id="cModules" rows="5" required placeholder="Module 1: Prise en main&#10;Module 2: Formules Excel..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Enregistrer la Formation</button>
+                        </form>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3><i class="fa-solid fa-list"></i> Formations Disponibles</h3>
+                        <div class="admin-items-list" id="adminCoursesList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENU ONGLET 3: GESTION VISUELS -->
+            <div id="portfolioTab" class="admin-tab-content">
+                <div class="grid grid-2">
+                    <div class="glass-card">
+                        <h3 id="portfolioFormTitle"><i class="fa-solid fa-plus-circle"></i> Publier un Visuel / Affiche</h3>
+                        <form id="portfolioForm" onsubmit="savePortfolioItem(event)">
+                            <input type="hidden" id="portId">
+                            <div class="form-group">
+                                <label for="portTitle">Titre du Visuel *</label>
+                                <input type="text" id="portTitle" required placeholder="Ex: Affiche Promotionnelle SSD">
+                            </div>
+                            <div class="form-group">
+                                <label for="portTag">Format / Support *</label>
+                                <input type="text" id="portTag" required placeholder="Ex: Affiche A4, Visuel WhatsApp">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-image"></i> Image du Visuel *</label>
+                                <input type="file" id="portImageFile" accept="image/*" onchange="handleImageUpload(event, 'portPreview', 'portImageData')">
+                                <small style="display:block; margin-top:5px; color:var(--text-muted);">Ou URL :</small>
+                                <input type="text" id="portImageUrl" placeholder="https://..." oninput="handleUrlImageInput(event, 'portPreview', 'portImageData')">
+                                <input type="hidden" id="portImageData">
+                                <div class="image-preview-container" id="portPreview">
+                                    <span class="no-preview">Aucune image</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="portDesc">Description *</label>
+                                <textarea id="portDesc" rows="3" required placeholder="Explication du visuel..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Publier le Visuel</button>
+                        </form>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3><i class="fa-solid fa-list"></i> Visuels Publiés</h3>
+                        <div class="admin-items-list" id="adminPortfolioList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENU ONGLET 4: PARAMÈTRES TOPBAR & BIO "QUI SUIS-JE ?" -->
+            <div id="settingsTab" class="admin-tab-content">
+                <div class="glass-card">
+                    <h3><i class="fa-solid fa-gear"></i> Paramètres du Site & Présentation "Qui suis-je ?"</h3>
+                    <form onsubmit="saveSiteSettings(event)">
+                        <div class="grid grid-3">
+                            <div class="form-group">
+                                <label for="setPhone">Téléphone / WhatsApp Topbar *</label>
+                                <input type="text" id="setPhone" required placeholder="+226 70 00 00 00 / 76 00 00 00">
+                            </div>
+                            <div class="form-group">
+                                <label for="setEmail">E-mail Professionnel *</label>
+                                <input type="email" id="setEmail" required placeholder="contact@ab-tech-it.bf">
+                            </div>
+                            <div class="form-group">
+                                <label for="setHours">Horaires d'Ouverture *</label>
+                                <input type="text" id="setHours" required placeholder="Lun - Sam : 08h - 19h">
+                            </div>
+                        </div>
+
+                        <hr style="margin: 25px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+                        <h4><i class="fa-solid fa-user-tie"></i> Bio "Qui suis-je ?" (Zongo Wahabou / Américain Black)</h4>
+                        <div class="form-group">
+                            <label for="setBioTitle">Titre de Présentation *</label>
+                            <input type="text" id="setBioTitle" required placeholder="Qui suis-je ?">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="setBioText">Texte de Présentation Complet *</label>
+                            <textarea id="setBioText" rows="6" required placeholder="Présentez votre parcours..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fa-solid fa-floppy-disk"></i> Enregistrer les Paramètres du Site
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-bottom text-center">
+            <p>&copy; 2026 AB - TECH - IT | Panneau d'Administration CMS (Zongo Wahabou)</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
